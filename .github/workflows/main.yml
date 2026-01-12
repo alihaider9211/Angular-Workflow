@@ -1,17 +1,25 @@
 name: Build Workflow
+
 on:
   push:
     branches: [ main ]
+
 jobs:
   build_ang_app:
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v6.0.2
-      - name: Set Node JS
-        uses: actions/setup-node@v6.1.0
-        with: 
-          node-version: 22.x
-      - name: Install depend
-        run: npm install
-      - name: Build App
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Angular app
         run: npm run build
